@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Update | 22 Jun 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:    #f1f5f9;
+      --w:     #ffffff;
+      --f:     #f8fafc;
+      --bdr:   #e2e8f0;
+      --bdr2:  #cbd5e1;
+      --txt:   #0f172a;
+      --soft:  #475569;
+      --muted: #94a3b8;
+      --cel:   #0891b2;
+      --cel-l: #e0f2fe;
+      --grn:   #16a34a;
+      --grn-l: #dcfce7;
+      --amb:   #d97706;
+      --amb-l: #fef3c7;
+      --pur:   #7c3aed;
+      --pur-l: #ede9fe;
+      --red:   #dc2626;
+    }
+
+    html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--txt); overflow-x: hidden; }
+
+    .slide {
+      min-height: 100vh; scroll-snap-align: start;
+      display: flex; flex-direction: column;
+      padding: 48px 72px 40px;
+      position: relative; overflow: hidden;
+      background: var(--w);
+    }
+    .slide.alt { background: var(--f); }
+
+    .sn { position: absolute; bottom: 22px; right: 56px; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+
+    /* TOPBAR */
+    .tb { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; padding-bottom: 16px; border-bottom: 2px solid var(--bdr); }
+    .tb-brand { font-size: 11px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--cel); }
+    .tb-date  { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+    /* LABELS */
+    .lbl { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--cel); margin-bottom: 6px; }
+    .h1  { font-size: 38px; font-weight: 900; letter-spacing: -1px; color: var(--txt); margin-bottom: 28px; line-height: 1.1; }
+
+    /* BADGE */
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 5px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+    .b-won   { background: var(--grn-l); color: var(--grn); }
+    .b-disc  { background: var(--pur-l); color: var(--pur); }
+    .b-prop  { background: var(--amb-l); color: var(--amb); }
+    .b-pilot { background: var(--cel-l); color: var(--cel); }
+    .b-none  { background: #f1f5f9; color: var(--muted); border: 1px solid var(--bdr); }
+    .b-intro { background: #f1f5f9; color: #64748b; border: 1px solid var(--bdr); }
+    .b-demo  { background: var(--pur-l); color: var(--pur); }
+    .b-close { background: var(--amb-l); color: var(--amb); }
+    .b-dec   { background: var(--cel-l); color: var(--cel); }
+
+    .dpos { color: var(--grn); font-size: 10px; font-weight: 800; margin-left: 3px; }
+    .dneg { color: var(--red); font-size: 10px; font-weight: 800; margin-left: 3px; }
+
+
+    /* ══════════ S1: PORTADA ══════════ */
+    #s1 { justify-content: center; background: var(--w); }
+    #s1::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, #f0fdfe 0%, #ffffff 50%, #fef9f0 100%);
+      pointer-events: none;
+    }
+    .p-wrap { position: relative; z-index: 1; max-width: 860px; }
+    .p-ey { font-size: 12px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: var(--cel); margin-bottom: 20px; }
+    .p-tt {
+      font-size: 88px; font-weight: 900; line-height: .92;
+      letter-spacing: -4px; color: var(--txt); margin-bottom: 22px;
+    }
+    .p-tt em {
+      font-style: normal; color: var(--cel);
+      border-bottom: 6px solid var(--cel-l);
+      padding-bottom: 4px;
+    }
+    .p-sub { font-size: 20px; font-weight: 400; color: var(--soft); margin-bottom: 56px; }
+    .p-meta { display: flex; gap: 48px; padding-top: 32px; border-top: 2px solid var(--bdr); }
+    .pm { display: flex; flex-direction: column; gap: 5px; }
+    .pm-l { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .pm-v { font-size: 16px; font-weight: 700; color: var(--txt); }
+
+
+    /* ══════════ S2: EMBUDO COMERCIAL ══════════ */
+    #s2 { background: var(--f); }
+    #s2 .h1 { margin-bottom: 16px; }
+
+    .emb-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--bdr2); margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .emb-table { width: 100%; border-collapse: collapse; }
+
+    .emb-table thead tr {
+      background: #0c2340;
+    }
+    .emb-table th {
+      padding: 11px 14px; text-align: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .emb-table th:first-child { text-align: left; color: #ffffff; }
+
+    .emb-table td {
+      padding: 8px 14px; text-align: center;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      font-size: 15px; font-weight: 600; color: var(--txt);
+    }
+    .emb-table td:first-child { text-align: left; font-weight: 700; }
+    .emb-table .pct { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+    /* Row shading — light green gradient */
+    .r-bolsa td { background: #fefce8; font-weight: 800; }
+    .r-bolsa td:first-child { color: #92400e; }
+    .r-intro td { background: #f0fdf4; }
+    .r-disc  td { background: #dcfce7; }
+    .r-prop  td { background: #bbf7d0; }
+    .r-neg   td { background: #86efac; color: #14532d; font-weight: 700; }
+    .r-pilotd td { background: #4ade80; color: #14532d; font-weight: 700; }
+    .r-pilot0 td { background: #f8fafc; color: var(--muted); font-size: 12px; }
+    .r-won   td { background: #14532d; color: #ffffff; font-weight: 800; font-size: 14px; }
+
+    /* Insights at the bottom — BIG and impactful */
+    .ins-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .ins-card {
+      background: var(--w); border: 1px solid var(--bdr);
+      border-left: 5px solid var(--cel);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .ins-card.ig { border-left-color: var(--grn); }
+    .ins-card.ia { border-left-color: var(--amb); }
+    .ins-ico  { font-size: 22px; margin-bottom: 8px; }
+    .ins-txt  { font-size: 15px; font-weight: 600; color: var(--txt); line-height: 1.5; }
+    .ins-txt b { color: var(--cel); }
+    .ins-card.ig .ins-txt b { color: var(--grn); }
+    .ins-card.ia .ins-txt b { color: var(--amb); }
+
+
+    /* ══════════ S3: SESIONES ══════════ */
+    #s3 { background: var(--w); }
+
+    .sess-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+
+    .sc {
+      background: var(--f); border: 1px solid var(--bdr);
+      border-radius: 12px; padding: 20px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      position: relative; overflow: hidden;
+    }
+    .sc::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+    .sc.si::before  { background: #94a3b8; }
+    .sc.sd::before  { background: var(--pur); }
+    .sc.sp::before  { background: var(--amb); }
+    .sc.sdc::before { background: var(--cel); }
+
+    .sc-top  { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sc-name { font-size: 15px; font-weight: 800; color: var(--txt); }
+    .sc-date { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .sc-meta { display: flex; align-items: center; gap: 8px; }
+    .sc-flag { font-size: 14px; }
+    .sc-tk   { font-size: 13px; font-weight: 500; color: var(--soft); line-height: 1.55; }
+    .sc-nx   { font-size: 12px; font-weight: 700; color: var(--cel); display: flex; align-items: flex-start; gap: 5px; padding-top: 4px; border-top: 1px solid var(--bdr); }
+    .sc-nx::before { content: '→'; flex-shrink: 0; }
+
+
+    /* ══════════ S4: PIPELINE FINANCIERO ══════════ */
+    #s4 { background: var(--f); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--w); border: 1px solid var(--bdr);
+      border-radius: 12px; padding: 24px 22px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: var(--cel); }
+    .kpi.kg::before { background: var(--grn); }
+    .kpi.ka::before { background: var(--amb); }
+    .kpi-l { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .kpi-v { font-size: 42px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; margin-bottom: 6px; color: var(--txt); }
+    .kpi-v.vc { color: var(--cel); }
+    .kpi-v.vg { color: var(--grn); }
+    .kpi-v.va { color: var(--amb); }
+    .kpi-n { font-size: 12px; color: var(--soft); font-weight: 500; }
+
+    .pip-title { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+    .pip-wrap { border-radius: 10px; overflow: hidden; border: 1px solid var(--bdr2); margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .pip-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+    .pip-table thead tr { background: #0c2340; }
+    .pip-table th {
+      padding: 9px 12px; text-align: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #7dd3fc; white-space: nowrap;
+    }
+    .pip-table th:first-child { text-align: left; padding-left: 16px; color: #ffffff; }
+
+    .pip-table td {
+      padding: 9px 12px; text-align: center;
+      border-top: 1px solid var(--bdr);
+      font-size: 13px; font-weight: 600; color: var(--txt);
+    }
+    .pip-table td:first-child { text-align: left; padding-left: 16px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); }
+
+    .c-intro  { background: #f0fdf4; }
+    .c-disc   { background: #dcfce7; }
+    .c-prop   { background: #bbf7d0; }
+    .c-neg    { background: #86efac; color: #14532d !important; }
+    .c-pilotd { background: #4ade80; color: #14532d !important; }
+    .c-won    { background: #14532d; color: #ffffff !important; font-weight: 800 !important; }
+    .r-pct td { color: var(--muted); font-size: 11px; font-weight: 500; border-top: none; }
+
+    .av-title { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .av-list { display: flex; flex-direction: column; gap: 8px; }
+    .av-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 16px; background: var(--w); border: 1px solid var(--bdr);
+      border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--soft); line-height: 1.55;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .av-item b { color: var(--txt); font-weight: 800; }
+    .av-item u { color: var(--cel); text-decoration: none; font-weight: 700; }
+    .av-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cel); flex-shrink: 0; margin-top: 7px; }
+
+
+    /* ══════════ S5: STATUS DE DEALS ══════════ */
+    #s5 { background: var(--w); }
+
+    .deal-table { width: 100%; border-collapse: separate; border-spacing: 0 7px; }
+    .deal-table th {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); text-align: left; padding: 0 14px 6px;
+    }
+    .deal-table td {
+      padding: 13px 14px; background: var(--f);
+      border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr);
+      font-size: 13px;
+    }
+    .deal-table td:first-child { border-left: 1px solid var(--bdr); border-radius: 8px 0 0 8px; }
+    .deal-table td:last-child  { border-right: 1px solid var(--bdr); border-radius: 0 8px 8px 0; }
+
+    .dn  { font-weight: 800; color: var(--txt); font-size: 14px; }
+    .df  { font-weight: 600; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .de  { font-weight: 700; color: var(--txt); font-size: 14px; }
+    .dr  { font-weight: 900; color: var(--cel); font-size: 15px; }
+    .dr.g { color: var(--grn); }
+    .dx  { font-weight: 500; color: var(--soft); font-size: 12px; line-height: 1.5; }
+    #s5 .badge { font-size: 10px; padding: 4px 10px; }
+    .row-won td { background: #f0fdf4; border-color: #bbf7d0; }
+    .fn { margin-top: 14px; font-size: 11px; color: var(--muted); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+
+<!-- ══════════ S1: PORTADA ══════════ -->
+<section class="slide" id="s1">
+  <div class="p-wrap">
+    <div class="p-ey">Picker Express · Commercial Update</div>
+    <div class="p-tt"><em>Weekly</em><br>Update</div>
+    <div class="p-sub">Pipeline &amp; Deals · Semana 16 – 22 Junio 2026</div>
+    <div class="p-meta">
+      <div class="pm"><span class="pm-l">Presentado por</span><span class="pm-v">Ricardo Astorga</span></div>
+      <div class="pm"><span class="pm-l">Para</span><span class="pm-v">JD</span></div>
+      <div class="pm"><span class="pm-l">Fecha</span><span class="pm-v">22 de Junio, 2026</span></div>
+      <div class="pm"><span class="pm-l">Sesiones esta semana</span><span class="pm-v">6 reuniones</span></div>
+      <div class="pm"><span class="pm-l">Deals activos</span><span class="pm-v">9 en pipeline</span></div>
+    </div>
+  </div>
+  <span class="sn">01 / 05</span>
+</section>
+
+
+<!-- ══════════ S2: EMBUDO COMERCIAL ══════════ -->
+<section class="slide" id="s2">
+  <div class="tb"><span class="tb-brand">Picker Express</span><span class="tb-date">Semana 16–22 Jun 2026</span></div>
+  <div class="lbl">Funnel Semanal</div>
+  <div class="h1">Embudo Comercial — Junio 2026</div>
+
+  <div class="emb-wrap">
+    <table class="emb-table">
+      <thead>
+        <tr>
+          <th style="width:26%;text-align:left">Embudo Comercial</th>
+          <th># Negocios</th><th>%</th>
+          <th># Envíos</th><th>%</th>
+          <th>$ Revenue</th><th>%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="r-bolsa">
+          <td>Bolsa Leads Prospección</td>
+          <td>58</td><td class="pct">77%</td>
+          <td>855.302</td><td class="pct">67%</td>
+          <td>$4.175.226</td><td class="pct">74%</td>
+        </tr>
+        <tr class="r-intro">
+          <td>Intro Meeting</td>
+          <td>5</td><td class="pct">7%</td>
+          <td>149.000</td><td class="pct">12%</td>
+          <td>$523.250</td><td class="pct">9%</td>
+        </tr>
+        <tr class="r-disc">
+          <td>Discovery</td>
+          <td>1</td><td class="pct">1%</td>
+          <td>11.000</td><td class="pct">1%</td>
+          <td>$35.750</td><td class="pct">1%</td>
+        </tr>
+        <tr class="r-prop">
+          <td>Proposal</td>
+          <td>5</td><td class="pct">7%</td>
+          <td>39.800</td><td class="pct">3%</td>
+          <td>$129.350</td><td class="pct">2%</td>
+        </tr>
+        <tr class="r-neg">
+          <td>Negotiation</td>
+          <td>5</td><td class="pct">7%</td>
+          <td>225.800</td><td class="pct">18%</td>
+          <td>$733.850</td><td class="pct">13%</td>
+        </tr>
+        <tr class="r-pilotd">
+          <td>Pilot Definition</td>
+          <td>1</td><td class="pct">1%</td>
+          <td>4.700</td><td class="pct">0%</td>
+          <td>$15.275</td><td class="pct">0%</td>
+        </tr>
+        <tr class="r-pilot0">
+          <td>Pilot Running / Results / Procurement</td>
+          <td colspan="2">0 · 0%</td>
+          <td colspan="2">0 · 0%</td>
+          <td colspan="2">$0 · 0%</td>
+        </tr>
+        <tr class="r-won">
+          <td>WON</td>
+          <td>4</td><td>—</td>
+          <td>2.675</td><td>—</td>
+          <td>$8.694</td><td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INSIGHTS — GRANDES Y VISIBLES -->
+  <div class="ins-grid">
+    <div class="ins-card">
+      <div class="ins-ico">📈</div>
+      <div class="ins-txt">Se agregan <b>+40 leads</b> nuevos a la bolsa de prospección esta semana</div>
+    </div>
+    <div class="ins-card ig">
+      <div class="ins-ico">✅</div>
+      <div class="ins-txt">Nuevo cierre Q2 — <b>Niu Sushi</b> firma contrato. Se buscará conversación sobre <b>Chile</b> donde operan con +100K envíos</div>
+    </div>
+    <div class="ins-card ia">
+      <div class="ins-ico">🚀</div>
+      <div class="ins-txt"><b>Salvator's CO</b> entra y avanza al pipeline con <b>11k envíos/mes</b></div>
+    </div>
+  </div>
+
+  <span class="sn">02 / 05</span>
+</section>
+
+
+<!-- ══════════ S3: SESIONES DE LA SEMANA ══════════ -->
+<section class="slide" id="s3">
+  <div class="tb"><span class="tb-brand">Picker Express</span><span class="tb-date">Semana 16–22 Jun 2026</span></div>
+  <div class="lbl">Actividad Comercial</div>
+  <div class="h1">6 Sesiones Ejecutadas esta Semana</div>
+
+  <div class="sess-grid">
+
+    <div class="sc si">
+      <div class="sc-top">
+        <span class="sc-name">Maicao (FEMSA)</span>
+        <span class="sc-date">15 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇨🇱</span><span class="badge b-intro">Intro meeting</span></div>
+      <div class="sc-tk">Cruz Verde maneja ~30K env/mes; Maicao representa menos del 10% de ese volumen. Hub Digital (AWS) es el proveedor actual. Quedaron en revisar costos de webservices AWS internamente antes de volver a conversar.</div>
+      <div class="sc-nx">Esperar que revisen costos AWS · reagendar cuando tengan el dato</div>
+    </div>
+
+    <div class="sc si">
+      <div class="sc-top">
+        <span class="sc-name">Benedettis MX</span>
+        <span class="sc-date">16 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇲🇽</span><span class="badge b-intro">Intro meeting</span></div>
+      <div class="sc-tk">10 unidades nuevas sin delivery (franquicias + corporativas). Pizzas "Mega" requieren Uber Auto. Fit: plan Starter sin volumen mínimo.</div>
+      <div class="sc-nx">Enviar propuesta Starter + validar cobertura 10 tiendas</div>
+    </div>
+
+    <div class="sc sd">
+      <div class="sc-top">
+        <span class="sc-name">Cuxibamba EC</span>
+        <span class="sc-date">16 + 19 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇪🇨</span><span class="badge b-demo">Intro + Demo</span></div>
+      <div class="sc-tk">1,500 env/mes · 5 franquicias Ambato + Riobamba. Pain crítico: recetas psicotrópicos y efectivo 45%. Flows = solución híbrida.</div>
+      <div class="sc-nx">Agendar sesión 3 · propuesta comercial con P&amp;L</div>
+    </div>
+
+    <div class="sc sd">
+      <div class="sc-top">
+        <span class="sc-name">Salvator's Pizza CO</span>
+        <span class="sc-date">18 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇨🇴</span><span class="badge b-demo">Demo</span></div>
+      <div class="sc-tk">11K env/mes · 23 locales. William (CEO) estuvo en la sesión. Pain: $77M COP/mes en riders fijos. Objetivo: variabilizar al 100%.</div>
+      <div class="sc-nx">Agenda propuesta formal con William + Guillermo</div>
+    </div>
+
+    <div class="sc sp">
+      <div class="sc-top">
+        <span class="sc-name">Farmacias Klyns</span>
+        <span class="sc-date">18 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇲🇽</span><span class="badge b-close">Propuesta final</span></div>
+      <div class="sc-tk">Propuesta presentada: piloto VTEX (~900 env) como canal backup al proveedor actual. $7 MXN + carrier + IVA, sin fee ni mínimo. Revisarán propuesta y viabilidad del piloto internamente.</div>
+      <div class="sc-nx">Follow-up 29–30 jun · esperar decisión interna sobre piloto</div>
+    </div>
+
+    <div class="sc sdc">
+      <div class="sc-top">
+        <span class="sc-name">Arruta MX</span>
+        <span class="sc-date">19 jun</span>
+      </div>
+      <div class="sc-meta"><span class="sc-flag">🇲🇽</span><span class="badge b-dec">Decisión</span></div>
+      <div class="sc-tk">100% de sus envíos son en efectivo. En revisión con socios — están evaluando costos. Valoran el support, las notificaciones al cliente y la variedad de marcas disponibles.</div>
+      <div class="sc-nx">Follow-up 23 jun 4:30pm · en revisión interna con socios</div>
+    </div>
+
+  </div>
+
+  <span class="sn">03 / 05</span>
+</section>
+
+
+<!-- ══════════ S4: PIPELINE FINANCIERO ══════════ -->
+<section class="slide alt" id="s4">
+  <div class="tb"><span class="tb-brand">Picker Express</span><span class="tb-date">Semana 16–22 Jun 2026</span></div>
+  <div class="lbl">Impacto Financiero</div>
+  <div class="h1">Pipeline Financiero — Junio 2026</div>
+
+  <div class="kpi-row">
+    <div class="kpi kg">
+      <div class="kpi-l">Total Pipeline Deals</div>
+      <div class="kpi-v vg">12</div>
+      <div class="kpi-n">deals activos en el pipeline</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Total Pipeline Revenue</div>
+      <div class="kpi-v vc">$914.225</div>
+      <div class="kpi-n">revenue bruto total en pipeline</div>
+    </div>
+    <div class="kpi ka">
+      <div class="kpi-l">Average Ticket Size</div>
+      <div class="kpi-v va">$76.185</div>
+      <div class="kpi-n">revenue promedio por deal</div>
+    </div>
+  </div>
+
+  <div class="pip-title">Distribución por etapa del pipeline — Deals · Envíos · Revenue</div>
+  <div class="pip-wrap">
+    <table class="pip-table">
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th class="c-intro">Intro Meeting</th>
+          <th class="c-disc">Discovery</th>
+          <th class="c-prop">P&amp;L &amp; Proposal</th>
+          <th class="c-neg">Negotiation</th>
+          <th class="c-pilotd">Pilot Def.</th>
+          <th class="c-won">Won</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td># Deals</td>
+          <td class="c-intro">5<span class="dpos">+4</span></td>
+          <td class="c-disc">1<span class="dpos">+1</span></td>
+          <td class="c-prop">5<span class="dneg">-3</span></td>
+          <td class="c-neg">5<span class="dpos">+2</span></td>
+          <td class="c-pilotd">1</td>
+          <td class="c-won">11<span class="dpos" style="color:#86efac">+1</span></td>
+        </tr>
+        <tr>
+          <td># Envíos</td>
+          <td class="c-intro">149.000</td>
+          <td class="c-disc">11.000</td>
+          <td class="c-prop">39.800</td>
+          <td class="c-neg">225.800</td>
+          <td class="c-pilotd">4.700</td>
+          <td class="c-won">52.475</td>
+        </tr>
+        <tr>
+          <td>$ Revenue</td>
+          <td class="c-intro">$523.250</td>
+          <td class="c-disc">$35.750</td>
+          <td class="c-prop">$129.350</td>
+          <td class="c-neg">$733.850</td>
+          <td class="c-pilotd">$15.275</td>
+          <td class="c-won">$170.543</td>
+        </tr>
+        <tr class="r-pct">
+          <td>%</td>
+          <td class="c-intro">33%</td>
+          <td class="c-disc">2%</td>
+          <td class="c-prop">8%</td>
+          <td class="c-neg">46%</td>
+          <td class="c-pilotd">1%</td>
+          <td class="c-won">11%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="av-title">Avances de la semana</div>
+  <div class="av-list">
+    <div class="av-item"><div class="av-dot"></div><div><b>Firma de contrato Niu Sushi MX</b> — cierre confirmado (600 envíos · US $2K revenue)</div></div>
+    <div class="av-item"><div class="av-dot"></div><div>Ingreso y avance a discovery de <b>Salvator's CO</b> (11K envíos · US $35,7K revenue)</div></div>
+    <div class="av-item"><div class="av-dot"></div><div><b>Farmacias Klyns MX (6,5K envíos)</b> analizará probar piloto VTEX, deal complejo por iguala fija y transferencias</div></div>
+    <div class="av-item"><div class="av-dot"></div><div>Se retoma seguimiento a leads lost con análisis de <u>Claude</u> — grabaciones, conversaciones y nuevo ángulo comercial</div></div>
+  </div>
+
+  <span class="sn">04 / 05</span>
+</section>
+
+
+<!-- ══════════ S5: STATUS DE DEALS ══════════ -->
+<section class="slide" id="s5">
+  <div class="tb"><span class="tb-brand">Picker Express</span><span class="tb-date">Semana 16–22 Jun 2026</span></div>
+  <div class="lbl">Tracker Semanal</div>
+  <div class="h1">Status de Deals — Ricardo</div>
+
+  <table class="deal-table">
+    <thead>
+      <tr>
+        <th>Deal</th>
+        <th>País</th>
+        <th>Env/mes</th>
+        <th>Revenue</th>
+        <th>Etapa</th>
+        <th>Próximo paso</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="row-won">
+        <td><div class="dn">Niu Sushi</div></td>
+        <td><div class="df">🇲🇽 MX</div></td>
+        <td><div class="de">600</div></td>
+        <td><div class="dr g">$2K</div></td>
+        <td><span class="badge b-won">✓ Cerrado</span></td>
+        <td><div class="dx">Monitorear activación · explorar expansión Chile</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Salvator's Pizza &amp; Pasta</div></td>
+        <td><div class="df">🇨🇴 CO</div></td>
+        <td><div class="de">11,000</div></td>
+        <td><div class="dr">$35.7K</div></td>
+        <td><span class="badge b-disc">Discovery</span></td>
+        <td><div class="dx">Lista de locales · propuesta formal sesión 3</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Droguerías 9192</div></td>
+        <td><div class="df">🇨🇴 CO</div></td>
+        <td><div class="de">18,000</div></td>
+        <td><div class="dr">$58.5K</div></td>
+        <td><span class="badge b-prop">Propuesta</span></td>
+        <td><div class="dx">Esperar respuesta · posible piloto</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Papa John's &amp; El Corral</div></td>
+        <td><div class="df">🇨🇴 CO</div></td>
+        <td><div class="de">34,000</div></td>
+        <td><div class="dr">~$110K</div></td>
+        <td><span class="badge b-prop">Propuesta</span></td>
+        <td><div class="dx">Revisión interna Nutresa · Patricia Torres champion</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Boticas Perú</div></td>
+        <td><div class="df">🇵🇪 PE</div></td>
+        <td><div class="de">4,500</div></td>
+        <td><div class="dr">$14.6K</div></td>
+        <td><span class="badge b-prop">Propuesta</span></td>
+        <td><div class="dx">En revisión · dar seguimiento esta semana</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Farmacias Klyns</div></td>
+        <td><div class="df">🇲🇽 MX</div></td>
+        <td><div class="de">6,500 <span style="color:var(--muted);font-size:12px;font-weight:600">(900)</span></div></td>
+        <td><div class="dr">$2.9K</div></td>
+        <td><span class="badge b-pilot">Piloto VTEX</span></td>
+        <td><div class="dx">Revolución revisa integración · Follow-up 29–30 jun</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Farmacias Cuxibamba</div></td>
+        <td><div class="df">🇪🇨 EC</div></td>
+        <td><div class="de">1,500</div></td>
+        <td><div class="dr">$4.9K</div></td>
+        <td><span class="badge b-demo">Demo</span></td>
+        <td><div class="dx">Propuesta sesión 3 · agendar post-demo</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Arruta</div></td>
+        <td><div class="df">🇲🇽 MX</div></td>
+        <td><div class="de">1,000</div></td>
+        <td><div class="dr">$3.2K</div></td>
+        <td><span class="badge b-prop">Propuesta</span></td>
+        <td><div class="dx">Follow-up 23 jun · enviar API docs</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="dn">Laika Mascotas</div></td>
+        <td><div class="df">🇨🇴 CO</div></td>
+        <td><div class="de">1,000</div></td>
+        <td><div class="dr">$3.2K</div></td>
+        <td><span class="badge b-none">Sin respuesta</span></td>
+        <td><div class="dx">Reactivar contacto · nuevo ángulo</div></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="fn">* Revenue = MRR potencial estimado · Pipeline calculado desde etapa Discovery en adelante</div>
+  <span class="sn">05 / 05</span>
+</section>
+
+
+</body>
+</html>
